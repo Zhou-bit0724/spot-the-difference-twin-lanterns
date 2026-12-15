@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — a spot-the-difference hunt</title>
+<meta name="description" content="Twin Lanterns: five cozy hand-drawn scenes, each painted twice with a few charming differences hidden in the twin. Find them all before the lanterns dim.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='15' cy='23' r='11' fill='%23f2762e'/%3E%3Ccircle cx='29' cy='23' r='11' fill='%232ec4b6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <svg id="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="15" cy="23" r="11" fill="#f2762e"/>
+        <circle cx="29" cy="23" r="11" fill="#2ec4b6" opacity="0.92"/>
+        <rect x="11" y="9" width="8" height="4" rx="1.6" fill="#7a3b22"/>
+        <rect x="25" y="9" width="8" height="4" rx="1.6" fill="#7a3b22"/>
+        <path d="M15 35v5M29 35v5" stroke="#e8b13c" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div id="game-title">Twin Lanterns</div>
+        <div id="level-name">Lantern Night Market</div>
+      </div>
+    </div>
+
+    <div id="stats">
+      <div class="stat" id="stat-found">
+        <span class="stat-label">Found</span>
+        <span class="stat-value" id="found-value">0 / 7</span>
+      </div>
+      <div class="stat stat-remaining" id="stat-remaining">
+        <span class="stat-label">Remaining</span>
+        <span class="stat-value" id="remaining-value">7</span>
+      </div>
+      <div class="stat" id="stat-score">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score-value">0</span>
+      </div>
+      <div class="stat" id="stat-time">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="time-value">3:00</span>
+      </div>
+    </div>
+
+    <div id="hud-buttons">
+      <button id="btn-hint" class="hud-btn hint-btn" type="button" title="Hint (H)">Hint <span id="hint-count">3</span></button>
+      <button id="btn-pause" class="hud-btn" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-sound" class="hud-btn" type="button" title="Sound (M)">Sound on</button>
+      <button id="btn-restart" class="hud-btn" type="button" title="Restart level (R)">Restart</button>
+    </div>
+  </header>
+
+  <div id="timer-track" aria-hidden="true"><div id="timer-bar"></div></div>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <canvas id="canvas-left" width="1120" height="840"></canvas>
+      <figcaption class="panel-tag">Original</figcaption>
+    </figure>
+    <div id="panel-divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel" id="panel-right">
+      <canvas id="canvas-right" width="1120" height="840"></canvas>
+      <figcaption class="panel-tag tag-twin">The Twin</figcaption>
+    </figure>
+  </section>
+
+  <footer id="statusbar">
+    <div id="pips" aria-label="Differences found"></div>
+    <div id="message" role="status">Find every difference hidden in the twin picture.</div>
+    <div id="meta">
+      <span id="combo"></span>
+      <span id="strikes" title="Wrong clicks cost 5 seconds"></span>
+      <span id="keys">Click either picture &middot; H hint &middot; P pause &middot; R restart</span>
+    </div>
+  </footer>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
